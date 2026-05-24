@@ -1,0 +1,16 @@
+game_time = 0   // 0 to 6 (hours)
+power = 100
+
+while game_time < 6 and player_not_jumpscared:
+    update_animatronics()
+    handle_player_input()   // doors, lights, cameras
+    drain_power_based_on_usage()
+    if power <= 0:
+        trigger_power_out_sequence()
+    update_clock()
+end
+
+if player_not_jumpscared:
+    show_night_complete()
+else:
+    show_jumpscare()
